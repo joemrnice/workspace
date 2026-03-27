@@ -1,0 +1,11 @@
+# Restrict admin to specific IPs (edit these!)
+# Order deny,allow
+# Deny from all
+# Allow from 127.0.0.1
+# Allow from YOUR_IP_HERE
+
+# Or add HTTP Basic Auth:
+# AuthType Basic
+# AuthName "Forexit Admin"
+# AuthUserFile /etc/apache2/.htpasswd
+# Require valid-user

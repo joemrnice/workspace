@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Jordan Chen</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">JC.</div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>I'm Jordan Chen</h1>
+        <p>Creative Developer & UI Designer</p>
+        <a href="#work" class="btn-primary">View Work</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I'm a front-end developer with 5+ years of experience crafting beautiful, responsive websites. I specialize in turning ideas into pixel-perfect, interactive experiences.</p>
+            <p>Skills: HTML5, CSS3, JavaScript, React, Figma, Responsive Design.</p>
+          </div>
+          <div class="about-image">
+            <img src="assets/img/avatar.svg" alt="Profile">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <div class="container">
+        <h2>Selected Work</h2>
+        <div class="work-grid">
+          <div class="work-card">
+            <img src="assets/img/proj1.svg" alt="Project 1">
+            <h3>Eco App</h3>
+            <p>Mobile app design for sustainable living.</p>
+          </div>
+          <div class="work-card">
+            <img src="assets/img/proj2.svg" alt="Project 2">
+            <h3>Studio Brand</h3>
+            <p>Brand identity and website for a creative studio.</p>
+          </div>
+          <div class="work-card">
+            <img src="assets/img/proj3.svg" alt="Project 3">
+            <h3>Dashboard UI</h3>
+            <p>Analytics dashboard with dark mode.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <form id="contactForm">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Jordan Chen. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

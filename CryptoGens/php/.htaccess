@@ -1,0 +1,13 @@
+# .htaccess in php folder to deny direct access
+# Place this file in the php/ directory
+
+<FilesMatch "\.(php|inc)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Allow only specific process files if needed (optional)
+<FilesMatch "(contact_process|register_process|login_process|subscribe_process)\.php$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

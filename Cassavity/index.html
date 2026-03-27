@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cassavity — Premium cassava farming, processing, and global export from Sierra Leone. Sustainable, traceable, world-class cassava products.">
+    <meta name="keywords" content="cassava, cassava export, cassava flour, cassava starch, Sierra Leone agriculture, sustainable farming, premium cassava">
+    <meta name="author" content="Cassavity">
+    <title>Cassavity | Premium Cassava Farming • Processing • Global Export</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;700&amp;display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;700&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #166534;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tailwind-configured * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-heading {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(92deg, #166534 0%, rgba(22, 101, 52, 0.75) 100%),
+                        url('https://picsum.photos/seed/cassava-field/2000/1200') center/cover no-repeat;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 64px;
+            height: 3px;
+            background: #d97706;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 25px 25px 50px -12px rgb(22 101 52 / 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #d97706;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.2);
+            border-color: #d97706;
+        }
+    </style>
+</head>
+<body class="tailwind-configured font-body antialiased">
+    <!-- 1. STICKY NAVBAR -->
+    <nav id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-[#166534] rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner">🌿</div>
+                    <h1 class="font-heading text-3xl tracking-[-1px] text-[#166534]">Cassavity</h1>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium text-gray-700">
+                    <a href="#about" onclick="smoothScrollTo('about')" class="nav-link">About Us</a>
+                    <a href="#products" onclick="smoothScrollTo('products')" class="nav-link">Products</a>
+                    <a href="#services" onclick="smoothScrollTo('services')" class="nav-link">Services</a>
+                    <a href="#sustainability" onclick="smoothScrollTo('sustainability')" class="nav-link">Sustainability</a>
+                    <a href="#insights" onclick="smoothScrollTo('insights')" class="nav-link">Insights</a>
+                    <a href="#contact" onclick="smoothScrollTo('contact')" class="nav-link">Contact</a>
+                </div>
+
+                <!-- CTA + Mobile Hamburger -->
+                <div class="flex items-center gap-x-4">
+                    <a onclick="smoothScrollTo('contact')"
+                       class="hidden sm:flex items-center justify-center px-8 py-3.5 bg-[#d97706] hover:bg-amber-700 text-white text-sm font-semibold rounded-3xl shadow-lg shadow-[#d97706]/30">
+                        GET A QUOTE
+                    </a>
+                    
+                    <!-- Hamburger -->
+                    <button id="hamburger" onclick="toggleMobileMenu()" 
+                            class="md:hidden w-11 h-11 flex items-center justify-center text-[#166534] focus:outline-none">
+                        <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t py-6 px-6 shadow-xl">
+                <div class="flex flex-col gap-y-6 text-lg font-medium">
+                    <a href="#about" onclick="toggleMobileMenu();smoothScrollTo('about')" class="py-2 text-gray-700 hover:text-[#166534]">About Us</a>
+                    <a href="#products" onclick="toggleMobileMenu();smoothScrollTo('products')" class="py-2 text-gray-700 hover:text-[#166534]">Products</a>
+                    <a href="#services" onclick="toggleMobileMenu();smoothScrollTo('services')" class="py-2 text-gray-700 hover:text-[#166534]">Services</a>
+                    <a href="#sustainability" onclick="toggleMobileMenu();smoothScrollTo('sustainability')" class="py-2 text-gray-700 hover:text-[#166534]">Sustainability</a>
+                    <a href="#insights" onclick="toggleMobileMenu();smoothScrollTo('insights')" class="py-2 text-gray-700 hover:text-[#166534]">Insights</a>
+                    <a href="#contact" onclick="toggleMobileMenu();smoothScrollTo('contact')" class="py-2 text-gray-700 hover:text-[#166534]">Contact</a>
+                    
+                    <div class="pt-4 border-t">
+                        <a onclick="toggleMobileMenu();smoothScrollTo('contact')"
+                           class="flex justify-center items-center px-8 py-4 bg-[#d97706] text-white font-semibold rounded-3xl w-full">
+                            GET A QUOTE
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header id="hero" class="hero-bg min-h-screen flex items-center relative text-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-20">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md text-white text-sm font-medium px-6 py-2 rounded-3xl mb-8 border border-white/30">
+                    <div class="w-2 h-2 bg-[#d97706] rounded-full animate-pulse"></div>
+                    SIERRA LEONE • WEST AFRICA
+                </div>
+                
+                <h1 class="font-heading text-6xl lg:text-7xl leading-[1.05] tracking-[-2px] mb-6">
+                    From rich African soil<br>to the world’s tables
+                </h1>
+                
+                <p class="text-xl lg:text-2xl text-white/90 max-w-md mb-10">
+                    Premium cassava farming, precision processing, 
+                    and reliable global export. Rooted in sustainability. 
+                    Delivered with excellence.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a onclick="smoothScrollTo('products')" 
+                       class="flex-1 sm:flex-none px-10 py-5 bg-white text-[#166534] hover:bg-amber-50 font-semibold text-lg rounded-3xl flex items-center justify-center gap-x-3 shadow-xl">
+                        <span>Explore Our Products</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    
+                    <a onclick="smoothScrollTo('contact')" 
+                       class="flex-1 sm:flex-none px-10 py-5 border-2 border-white hover:bg-white/10 font-semibold text-lg rounded-3xl flex items-center justify-center">
+                        Request a Custom Quote
+                    </a>
+                </div>
+                
+                <div class="mt-14 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center">
+                        <div class="flex -space-x-4">
+                            <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-lg">🇪🇺</div>
+                            <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-lg">🇺🇸</div>
+                            <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-lg">🇨🇳</div>
+                        </div>
+                        <p class="ml-4 text-white/80">Trusted in 18 countries</p>
+                    </div>
+                    <div class="h-4 w-px bg-white/30"></div>
+                    <p class="flex items-center gap-x-1 text-white/80">
+                        <span class="font-semibold text-[#d97706]">ISO 22000</span> 
+                        • 
+                        <span class="font-semibold text-[#d97706]">HACCP</span> 
+                        • 
+                        <span class="font-semibold text-[#d97706]">Kosher</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-12 left-1/2 hidden xl:flex flex-col items-center text-white/70 text-xs tracking-[2px]">
+            <div class="mb-2">SCROLL FOR EXCELLENCE</div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-8 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-9-9m0 0L5 5" />
+            </svg>
+        </div>
+        
+        <!-- Trust bar -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white/10 backdrop-blur-md py-4 hidden md:block">
+            <div class="max-w-7xl mx-auto px-8 flex items-center justify-between text-sm">
+                <div class="flex items-center gap-x-8">
+                    <div class="flex items-center gap-x-2"><span class="font-semibold">FARMED IN</span> <span class="text-[#d97706]">•</span> Sierra Leone</div>
+                    <div class="flex items-center gap-x-2"><span class="font-semibold">PROCESSED WITH</span> <span class="text-[#d97706]">•</span> Cutting-edge technology</div>
+                    <div class="flex items-center gap-x-2"><span class="font-semibold">EXPORTED TO</span> <span class="text-[#d97706]">•</span> Europe, Asia &amp; Americas</div>
+                </div>
+                <a href="#sustainability" onclick="smoothScrollTo('sustainability')" class="text-xs flex items-center uppercase tracking-widest hover:text-[#d97706]">
+                    SEE OUR 2025 SUSTAINABILITY REPORT 
+                    <span class="ml-2 text-xl leading-none">→</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. ABOUT US -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-16 items-center">
+                <!-- Text -->
+                <div class="lg:col-span-7">
+                    <span class="px-4 py-2 bg-[#166534]/10 text-[#166534] text-sm font-semibold rounded-3xl">ESTABLISHED 2012 • FREETOWN, SIERRA LEONE</span>
+                    <h2 class="section-header font-heading text-5xl lg:text-6xl text-[#166534] mt-6 mb-8 leading-none">
+                        Rooted in heritage.<br>Driven by innovation.
+                    </h2>
+                    <div class="prose text-lg text-gray-700 max-w-none">
+                        <p>Cassavity is a vertically integrated agro-industrial leader specializing in cassava. We manage over 4,200 hectares of sustainable farmland, operate a state-of-the-art processing facility, and export premium cassava products to more than 18 countries.</p>
+                        <p>Our mission is simple: deliver the highest quality cassava while empowering local farming communities and protecting the environment that sustains us.</p>
+                    </div>
+                    
+                    <div class="flex gap-12 mt-12">
+                        <div>
+                            <div class="text-5xl font-semibold text-[#166534]">4,200+</div>
+                            <div class="text-sm uppercase tracking-widest text-gray-500">Hectares under cultivation</div>
+                        </div>
+                        <div>
+                            <div class="text-5xl font-semibold text-[#166534]">28,000</div>
+                            <div class="text-sm uppercase tracking-widest text-gray-500">Metric tons processed yearly</div>
+                        </div>
+                        <div>
+                            <div class="text-5xl font-semibold text-[#166534]">1,800</div>
+                            <div class="text-sm uppercase tracking-widest text-gray-500">Smallholder farmers empowered</div>
+                        </div>
+                    </div>
+                    
+                    <a onclick="smoothScrollTo('sustainability')" 
+                       class="mt-10 inline-flex items-center text-[#d97706] hover:text-amber-700 font-medium">
+                        Learn our full story 
+                        <span class="ml-3 text-2xl">→</span>
+                    </a>
+                </div>
+                
+                <!-- Image -->
+                <div class="lg:col-span-5">
+                    <div class="aspect-video lg:aspect-square rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://picsum.photos/seed/cassava-farmers/1200/1200" 
+                             alt="Cassavity farmers harvesting cassava in Sierra Leone fields"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-gray-400 mt-4 text-center">Our farmers in the Koinadugu district — the heart of Cassavity’s cassava heartland</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PRODUCTS -->
+    <section id="products" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-[#d97706] uppercase text-sm font-semibold tracking-[1px]">OUR PORTFOLIO</span>
+                    <h2 class="section-header font-heading text-5xl text-[#166534] mt-2">Premium Cassava Products</h2>
+                </div>
+                <a href="#" onclick="smoothScrollTo('contact')" 
+                   class="mt-6 md:mt-0 flex items-center text-[#166534] font-medium">Request samples <span class="ml-2">→</span></a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://picsum.photos/seed/cassava-flour/800/600" 
+                         alt="High Quality Cassava Flour (HQCF) — gluten-free, fine milled"
+                         class="w-full h-56 object-cover">
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline">
+                            <h3 class="font-heading text-2xl text-[#166534]">High-Quality Cassava Flour</h3>
+                            <span class="text-xs px-3 py-1 bg-[#166534]/10 text-[#166534] rounded-3xl">FOOD GRADE</span>
+                        </div>
+                        <p class="text-gray-600 mt-3 line-clamp-3">Gluten-free, low-moisture flour ideal for baking, snacks, and industrial applications. 99% purity.</p>
+                        <div class="mt-6 flex justify-between items-center">
+                            <span class="text-[#d97706] font-semibold">MOQ: 20MT</span>
+                            <button onclick="smoothScrollTo('contact')" 
+                                    class="text-sm font-medium flex items-center gap-1 hover:gap-2">Request quote <span>→</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://picsum.photos/seed/cassava-starch/800/600" 
+                         alt="Native Cassava Starch — food and industrial grade"
+                         class="w-full h-56 object-cover">
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline">
+                            <h3 class="font-heading text-2xl text-[#166534]">Native Cassava Starch</h3>
+                            <span class="text-xs px-3 py-1 bg-[#d97706]/10 text-[#d97706] rounded-3xl">INDUSTRIAL</span>
+                        </div>
+                        <p class="text-gray-600 mt-3 line-clamp-3">High-viscosity starch for food thickening, paper, textiles, and adhesives. 100% traceable.</p>
+                        <div class="mt-6 flex justify-between items-center">
+                            <span class="text-[#d97706] font-semibold">MOQ: 25MT</span>
+                            <button onclick="smoothScrollTo('contact')" 
+                                    class="text-sm font-medium flex items-center gap-1 hover:gap-2">Request quote <span>→</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://picsum.photos/seed/cassava-chips/800/600" 
+                         alt="Dried Cassava Chips — premium animal feed and snacks"
+                         class="w-full h-56 object-cover">
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline">
+                            <h3 class="font-heading text-2xl text-[#166534]">Dried Cassava Chips</h3>
+                            <span class="text-xs px-3 py-1 bg-[#166534]/10 text-[#166534] rounded-3xl">FEED • SNACK</span>
+                        </div>
+                        <p class="text-gray-600 mt-3 line-clamp-3">Uniform, low-fiber chips perfect for animal feed, ethanol production, and premium snack manufacturing.</p>
+                        <div class="mt-6 flex justify-between items-center">
+                            <span class="text-[#d97706] font-semibold">MOQ: 30MT</span>
+                            <button onclick="smoothScrollTo('contact')" 
+                                    class="text-sm font-medium flex items-center gap-1 hover:gap-2">Request quote <span>→</span></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <img src="https://picsum.photos/seed/tapioca-pearls/800/600" 
+                         alt="Premium Tapioca Pearls &amp; Granules"
+                         class="w-full h-56 object-cover">
+                    <div class="p-8">
+                        <div class="flex justify-between items-baseline">
+                            <h3 class="font-heading text-2xl text-[#166534]">Tapioca Pearls &amp; Granules</h3>
+                            <span class="text-xs px-3 py-1 bg-[#d97706]/10 text-[#d97706] rounded-3xl">FOOD</span>
+                        </div>
+                        <p class="text-gray-600 mt-3 line-clamp-3">High-gel strength pearls for bubble tea, desserts, and ready-to-eat products. Naturally gluten-free.</p>
+                        <div class="mt-6 flex justify-between items-center">
+                            <span class="text-[#d97706] font-semibold">MOQ: 10MT</span>
+                            <button onclick="smoothScrollTo('contact')" 
+                                    class="text-sm font-medium flex items-center gap-1 hover:gap-2">Request quote <span>→</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SERVICES / SOLUTIONS -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-[#d97706] uppercase text-sm font-semibold tracking-[1px]">END-TO-END SOLUTIONS</span>
+                <h2 class="section-header font-heading text-5xl text-[#166534] mx-auto max-w-lg">From seed to shipment — we handle everything</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <div class="w-12 h-12 bg-[#166534] text-white rounded-2xl flex items-center justify-center text-3xl mb-6">🌱</div>
+                    <h4 class="font-heading text-2xl text-[#166534]">Sustainable Farming</h4>
+                    <p class="mt-4 text-gray-600">Contract farming, improved varieties, irrigation systems, and soil regeneration programs across 4,200 hectares.</p>
+                </div>
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <div class="w-12 h-12 bg-[#166534] text-white rounded-2xl flex items-center justify-center text-3xl mb-6">🏭</div>
+                    <h4 class="font-heading text-2xl text-[#166534]">World-Class Processing</h4>
+                    <p class="mt-4 text-gray-600">Automated peeling, drying, milling, and packaging facility with full traceability and international certifications.</p>
+                </div>
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <div class="w-12 h-12 bg-[#166534] text-white rounded-2xl flex items-center justify-center text-3xl mb-6">🚢</div>
+                    <h4 class="font-heading text-2xl text-[#166534]">Global Logistics &amp; Export</h4>
+                    <p class="mt-4 text-gray-600">Sea and air freight, customs clearance, and just-in-time delivery to any port in the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SUSTAINABILITY &amp; IMPACT -->
+    <section id="sustainability" class="py-24 bg-[#166534] text-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-5">
+                    <span class="uppercase text-[#d97706] text-sm font-semibold">OUR LEGACY</span>
+                    <h2 class="font-heading text-5xl leading-tight mt-3">Farming that gives back more than it takes</h2>
+                    <p class="mt-8 text-lg opacity-90">Every tuber we harvest supports reforestation, clean water projects, and women-led cooperatives.</p>
+                    
+                    <div class="mt-16 space-y-10">
+                        <div class="flex gap-6">
+                            <div class="font-mono text-7xl font-light text-[#d97706]">42k</div>
+                            <div>
+                                <div class="uppercase text-xs tracking-widest">Trees planted in 2025</div>
+                                <p class="opacity-75">Through our 1:1 reforestation program</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="font-mono text-7xl font-light text-[#d97706]">1,800</div>
+                            <div>
+                                <div class="uppercase text-xs tracking-widest">Farmers trained</div>
+                                <p class="opacity-75">In regenerative agriculture &amp; climate-smart practices</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="font-mono text-7xl font-light text-[#d97706]">0</div>
+                            <div>
+                                <div class="uppercase text-xs tracking-widest">Net carbon emissions</div>
+                                <p class="opacity-75">Carbon-neutral processing since 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-7 grid grid-cols-2 gap-8">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8">
+                        <h5 class="uppercase text-xs mb-4 flex items-center"><span class="inline-block w-3 h-px bg-[#d97706] mr-2"></span>BIODIVERSITY</h5>
+                        <p class="text-3xl font-light leading-tight">Intercropping with cocoa, banana &amp; legumes preserves soil health and boosts farmer income by 38%.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8">
+                        <h5 class="uppercase text-xs mb-4 flex items-center"><span class="inline-block w-3 h-px bg-[#d97706] mr-2"></span>COMMUNITY</h5>
+                        <p class="text-3xl font-light leading-tight">100% of our profit from premium exports funds local schools and healthcare clinics.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 col-span-2 lg:col-span-1">
+                        <h5 class="uppercase text-xs mb-4 flex items-center"><span class="inline-block w-3 h-px bg-[#d97706] mr-2"></span>WASTE TO WEALTH</h5>
+                        <p class="text-3xl font-light leading-tight">Cassava peels are converted into organic fertilizer and biogas — zero landfill waste.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 lg:col-span-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-6xl font-light">2025</div>
+                            <div class="text-sm">Target: 100% renewable energy for our processing plant</div>
+                        </div>
+                        <div class="text-[#d97706] text-xl">— Already 68% solar powered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TESTIMONIALS -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-baseline mb-12">
+                <h2 class="section-header font-heading text-5xl text-[#166534]">What our partners say</h2>
+                <div class="hidden sm:flex items-center text-[#d97706] text-sm font-medium">GLOBAL CLIENTS <span class="ml-2 text-4xl leading-none">→</span></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <p class="italic text-lg">"Cassavity’s starch has transformed our production line. Consistent quality, flawless traceability, and on-time delivery every single quarter."</p>
+                    <div class="mt-8 flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-amber-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Maria Gonzalez</div>
+                            <div class="text-sm text-gray-500">Procurement Director, Nestlé Europe</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <p class="italic text-lg">"Their cassava flour is the cleanest we’ve ever sourced. The entire team feels like an extension of our own supply chain."</p>
+                    <div class="mt-8 flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-sky-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Kenji Sato</div>
+                            <div class="text-sm text-gray-500">CEO, Tokyo Snack Co.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <p class="italic text-lg">"Sustainability isn’t marketing for Cassavity — it’s their culture. We’re proud to feature their products in our 2026 ESG report."</p>
+                    <div class="mt-8 flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-emerald-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Dr. Amina Bello</div>
+                            <div class="text-sm text-gray-500">Sustainability Head, Cargill Africa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. LATEST INSIGHTS / BLOG TEASER -->
+    <section id="insights" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between mb-12">
+                <h2 class="section-header font-heading text-5xl text-[#166534]">Latest Insights</h2>
+                <a href="#" class="flex items-center text-[#d97706] font-medium text-sm">VIEW ALL ARTICLES <span class="ml-2 text-xl">→</span></a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group">
+                    <div class="h-64 bg-white rounded-3xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/cassava-climate/800/600" 
+                             alt="Cassava resilience in changing climate"
+                             class="w-full h-full object-cover group-hover:scale-105">
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-xs text-gray-500">MARCH 12, 2026</span>
+                        <h4 class="font-heading text-2xl mt-1 leading-tight">How cassava is becoming the climate-smart crop of the future</h4>
+                        <p class="text-gray-600 mt-3 line-clamp-2">Why global food giants are turning to African cassava amid rising wheat prices and extreme weather.</p>
+                    </div>
+                </div>
+                
+                <div class="group">
+                    <div class="h-64 bg-white rounded-3xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/women-cassava/800/600" 
+                             alt="Women in cassava value chain"
+                             class="w-full h-full object-cover group-hover:scale-105">
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-xs text-gray-500">FEBRUARY 28, 2026</span>
+                        <h4 class="font-heading text-2xl mt-1 leading-tight">Empowering 1,200 women through cassava processing cooperatives</h4>
+                        <p class="text-gray-600 mt-3 line-clamp-2">The social impact story behind Cassavity’s gender-equality program.</p>
+                    </div>
+                </div>
+                
+                <div class="group">
+                    <div class="h-64 bg-white rounded-3xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/cassava-export/800/600" 
+                             alt="Global cassava market trends"
+                             class="w-full h-full object-cover group-hover:scale-105">
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-xs text-gray-500">FEBRUARY 10, 2026</span>
+                        <h4 class="font-heading text-2xl mt-1 leading-tight">2026 Global Cassava Market Outlook: Opportunities &amp; Challenges</h4>
+                        <p class="text-gray-600 mt-3 line-clamp-2">Our latest whitepaper on demand drivers in Asia and Europe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACT FORM + NEWSLETTER -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-14">
+                
+                <!-- Contact Form -->
+                <div class="lg:col-span-7 bg-[#f8f5f0] rounded-3xl p-10 lg:p-14">
+                    <h2 class="font-heading text-4xl text-[#166534] mb-2">Let’s grow together</h2>
+                    <p class="text-gray-600 mb-10">Tell us about your needs. Our team responds within 24 hours.</p>
+                    
+                    <form id="contact-form" class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" name="name" required
+                                       class="form-input w-full px-5 py-4 bg-white border border-gray-200 focus:border-[#d97706] rounded-3xl outline-none text-base">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" name="email" required
+                                       class="form-input w-full px-5 py-4 bg-white border border-gray-200 focus:border-[#d97706] rounded-3xl outline-none text-base">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Company / Organization</label>
+                            <input type="text" name="company"
+                                   class="form-input w-full px-5 py-4 bg-white border border-gray-200 focus:border-[#d97706] rounded-3xl outline-none text-base">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message / Requirements <span class="text-red-500">*</span></label>
+                            <textarea name="message" rows="5" required
+                                      class="form-input w-full px-5 py-4 bg-white border border-gray-200 focus:border-[#d97706] rounded-3xl outline-none resize-none"></textarea>
+                        </div>
+                        
+                        <div id="contact-message" class="hidden text-sm mt-4"></div>
+                        
+                        <button type="submit" 
+                                class="w-full md:w-auto px-12 py-5 bg-[#166534] hover:bg-[#145c2e] text-white text-lg font-semibold rounded-3xl flex items-center justify-center gap-x-3">
+                            SEND MESSAGE
+                            <span class="text-xl">→</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Newsletter -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-[#166534] text-white rounded-3xl p-10 lg:p-14">
+                    <div>
+                        <h2 class="font-heading text-4xl mb-3">Stay at the root of innovation</h2>
+                        <p class="opacity-80">Monthly market updates, sustainability reports, and exclusive early access to new products.</p>
+                        
+                        <form id="newsletter-form" class="mt-12">
+                            <div class="flex">
+                                <input type="email" name="email" id="newsletter-email" placeholder="your@email.com" required
+                                       class="form-input flex-1 bg-white/10 border border-white/30 text-white placeholder:text-white/50 px-6 py-6 rounded-l-3xl outline-none text-base">
+                                <button type="submit"
+                                        class="bg-[#d97706] hover:bg-amber-700 px-8 rounded-r-3xl font-semibold">SUBSCRIBE</button>
+                            </div>
+                            <div id="newsletter-message" class="hidden text-sm mt-4"></div>
+                            <p class="text-xs opacity-60 mt-6">We respect your inbox. Unsubscribe anytime.</p>
+                        </form>
+                    </div>
+                    
+                    <div class="text-xs opacity-60 pt-8 border-t border-white/20 text-center lg:text-left">
+                        Join 12,400+ industry leaders already receiving Cassavity updates
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-[#166534] text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-12 gap-y-12">
+            <!-- Column 1 -->
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div class="w-9 h-9 bg-white text-[#166534] rounded-2xl flex items-center justify-center text-3xl">🌿</div>
+                    <span class="font-heading text-4xl">Cassavity</span>
+                </div>
+                <p class="max-w-xs opacity-75">Premium cassava. Traceable origins. Sustainable future.</p>
+                
+                <div class="flex gap-x-6 mt-10 text-2xl">
+                    <a href="#" aria-label="LinkedIn" class="hover:text-[#d97706]">𝕏</a>
+                    <a href="#" aria-label="LinkedIn" class="hover:text-[#d97706]">in</a>
+                </div>
+                
+                <p class="text-xs opacity-60 mt-16">© 2026 Cassavity Agro Ltd. All Rights Reserved.<br>
+                Freetown, Sierra Leone • Reg. No. SL-AGRO-0281</p>
+            </div>
+            
+            <!-- Column 2 -->
+            <div class="md:col-span-2">
+                <h6 class="uppercase text-xs font-semibold opacity-60 mb-6">Company</h6>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#about" onclick="smoothScrollTo('about')" class="hover:text-[#d97706]">About Us</a></li>
+                    <li><a href="#sustainability" onclick="smoothScrollTo('sustainability')" class="hover:text-[#d97706]">Sustainability</a></li>
+                    <li><a href="#" class="hover:text-[#d97706]">Careers</a></li>
+                    <li><a href="#" class="hover:text-[#d97706]">Certifications</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3 -->
+            <div class="md:col-span-2">
+                <h6 class="uppercase text-xs font-semibold opacity-60 mb-6">Products</h6>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#products" onclick="smoothScrollTo('products')" class="hover:text-[#d97706]">Cassava Flour</a></li>
+                    <li><a href="#products" onclick="smoothScrollTo('products')" class="hover:text-[#d97706]">Cassava Starch</a></li>
+                    <li><a href="#products" onclick="smoothScrollTo('products')" class="hover:text-[#d97706]">Dried Chips</a></li>
+                    <li><a href="#products" onclick="smoothScrollTo('products')" class="hover:text-[#d97706]">Tapioca Pearls</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 4 -->
+            <div class="md:col-span-3">
+                <h6 class="uppercase text-xs font-semibold opacity-60 mb-6">Get in touch</h6>
+                <p class="text-sm opacity-75">+232 76 555 222<br>hello@cassavity.sl</p>
+                <p class="mt-8 text-xs leading-relaxed opacity-60">
+                    Plot 14, Wellington Industrial Estate<br>
+                    Freetown, Sierra Leone
+                </p>
+                <div class="mt-6 text-[#d97706] text-xs font-medium flex items-center">
+                    CERTIFIED • ISO 22000 • HACCP • GLOBALG.A.P.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Tailwind CDN Configuration
+         * (Must run immediately after the Tailwind script loads)
+         */
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        configUser: userConfig,
+                        theme: {
+                            extend: {
+                                colors: {
+                                    primary: '#166534',
+                                    accent: '#d97706',
+                                    earth: '#f8f5f0'
+                                },
+                                fontFamily: {
+                                    heading: ['Playfair Display', 'serif'],
+                                    body: ['Inter', 'sans-serif']
+                                }
+                            }
+                        }
+                    }
+                },
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+        
+        /**
+         * Smooth scroll helper with offset for sticky navbar
+         */
+        function smoothScrollTo(sectionId) {
+            const element = document.getElementById(sectionId)
+            if (!element) return
+            
+            const navHeight = 80
+            const elementPosition = element.getBoundingClientRect().top
+            const offsetPosition = elementPosition + window.scrollY - navHeight
+            
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            })
+        }
+        
+        /**
+         * Mobile menu toggle
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            const icon = document.getElementById('hamburger-icon')
+            
+            if (menu.classList.contains('hidden')) {
+                menu.style.display = 'flex'
+                menu.classList.remove('hidden')
+                icon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M6 18L18 6M6 6h12v12" />
+                `
+            } else {
+                menu.classList.add('hidden')
+                menu.style.display = 'none'
+                icon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                `
+            }
+        }
+        
+        /**
+         * Navbar scroll effect
+         */
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar')
+            if (window.scrollY > 30) {
+                navbar.classList.add('shadow-md')
+            } else {
+                navbar.classList.remove('shadow-md')
+            }
+        }
+        
+        /**
+         * Contact form submission with PHP
+         */
+        async function handleContactSubmit(e) {
+            e.preventDefault()
+            
+            const form = e.target
+            const messageContainer = document.getElementById('contact-message')
+            const submitButton = form.querySelector('button[type="submit"]')
+            
+            // Reset message
+            messageContainer.classList.add('hidden')
+            submitButton.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+            `
+            submitButton.disabled = true
+            
+            try {
+                const formData = new FormData(form)
+                
+                const response = await fetch('contact.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                
+                const result = await response.json()
+                
+                if (result.success) {
+                    messageContainer.innerHTML = `
+                        <div class="bg-green-100 border border-green-300 text-green-800 px-6 py-4 rounded-3xl flex items-center">
+                            <span class="text-xl mr-3">✅</span>
+                            ${result.message}
+                        </div>
+                    `
+                    form.reset()
+                } else {
+                    messageContainer.innerHTML = `
+                        <div class="bg-red-100 border border-red-300 text-red-800 px-6 py-4 rounded-3xl">
+                            ${result.message}
+                        </div>
+                    `
+                }
+            } catch (err) {
+                messageContainer.innerHTML = `
+                    <div class="bg-red-100 border border-red-300 text-red-800 px-6 py-4 rounded-3xl">
+                        Something went wrong. Please try again.
+                    </div>
+                `
+            } finally {
+                messageContainer.classList.remove('hidden')
+                submitButton.innerHTML = `SEND MESSAGE <span class="text-xl">→</span>`
+                submitButton.disabled = false
+            }
+        }
+        
+        /**
+         * Newsletter subscription with PHP
+         */
+        async function handleNewsletterSubmit(e) {
+            e.preventDefault()
+            
+            const form = e.target
+            const emailField = document.getElementById('newsletter-email')
+            const messageContainer = document.getElementById('newsletter-message')
+            const submitButton = form.querySelector('button')
+            
+            messageContainer.classList.add('hidden')
+            const originalButtonText = submitButton.textContent
+            submitButton.textContent = 'SUBSCRIBING...'
+            submitButton.disabled = true
+            
+            try {
+                const formData = new FormData()
+                formData.append('email', emailField.value)
+                
+                const response = await fetch('subscribe.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                
+                const result = await response.json()
+                
+                if (result.success) {
+                    messageContainer.innerHTML = `
+                        <div class="text-[#d97706] flex items-center">
+                            <span class="text-2xl mr-2">🎉</span> 
+                            ${result.message}
+                        </div>
+                    `
+                    form.reset()
+                } else {
+                    messageContainer.innerHTML = `
+                        <div class="text-red-400">${result.message}</div>
+                    `
+                }
+            } catch (err) {
+                messageContainer.innerHTML = `<div class="text-red-400">Network error. Please try again.</div>`
+            } finally {
+                messageContainer.classList.remove('hidden')
+                submitButton.textContent = originalButtonText
+                submitButton.disabled = false
+            }
+        }
+        
+        /**
+         * Initialize everything when the page loads
+         */
+        function initialize() {
+            // Tailwind
+            const config = initializeTailwind().config()
+            // The CDN automatically picks up window.tailwindConfig if defined, but we use the returned object for compatibility
+            window.tailwindConfig = () => config
+            
+            // Navbar scroll
+            window.addEventListener('scroll', handleNavbarScroll)
+            
+            // Contact form
+            const contactForm = document.getElementById('contact-form')
+            if (contactForm) contactForm.addEventListener('submit', handleContactSubmit)
+            
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletter-form')
+            if (newsletterForm) newsletterForm.addEventListener('submit', handleNewsletterSubmit)
+            
+            // Add a subtle entrance animation to cards on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1'
+                        entry.target.style.transform = 'translateY(0)'
+                    }
+                })
+            }, { threshold: 0.15 })
+            
+            document.querySelectorAll('.card-hover').forEach(card => {
+                card.style.opacity = '0'
+                card.style.transform = 'translateY(20px)'
+                observer.observe(card)
+            })
+            
+            console.log('%c✅ Cassavity website ready. Production-ready single-page application with Tailwind + Vanilla JS + PHP forms.', 'color:#166534; font-family:monospace; font-size:10px')
+        }
+        
+        // Launch the application
+        window.onload = initialize
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Templates CodeZerra · Free HTML/CSS/JS templates</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<div class="platform-container">
+  <div class="hero">
+    <h1>⚡ Templates CodeZerra</h1>
+    <p>Handcrafted HTML/CSS/JS templates — 100% vanilla, ready to use</p>
+    <div class="badge">12 unique designs · No frameworks · Instant download</div>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <button data-cat="all" class="filter-btn active">All</button>
+    <button data-cat="Professional" class="filter-btn">💼 Professional</button>
+    <button data-cat="E-commerce" class="filter-btn">🛍️ E‑commerce</button>
+    <button data-cat="Lifestyle" class="filter-btn">🌿 Lifestyle</button>
+    <button data-cat="Utility" class="filter-btn">⚙️ Utility</button>
+  </div>
+
+  <div class="templates-grid" id="templatesGrid"></div>
+  <footer>© Templates CodeZerra — pure HTML/CSS/JS templates. Each download includes full source + assets.</footer>
+</div>
+
+<div id="previewModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3 id="modalTitle">Template preview</h3>
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+    </div>
+    <iframe id="previewIframe" class="preview-frame" title="Template preview" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"></iframe>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
